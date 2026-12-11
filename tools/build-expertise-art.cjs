@@ -2,7 +2,7 @@
 // The exported SVGs contain no embedded raster image or image filter.
 const fs=require('node:fs'),path=require('node:path');
 let sharp;try{sharp=require('sharp');}catch{sharp=require('C:/Users/Acer/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp');}
-const out=path.join(__dirname,'..','assets','expertise');
+const out=path.join(__dirname,'..','public','portfolio','assets','expertise');
 fs.mkdirSync(out,{recursive:true});
 const COUNT=6800,INK='#eae8e3';
 let seed=7813;

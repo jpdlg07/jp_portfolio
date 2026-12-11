@@ -1,37 +1,80 @@
 # JP Portfolio
 
-A static HTML portfolio prepared for deployment on Vercel.
+A Vite + React project for local development and Vercel deployment.
 
-## Project structure
+The original interactive portfolio is preserved as `public/portfolio/index.html` with its runtime assets in `public/portfolio/assets/`. The React app hosts that document in a full-viewport frame so the original HTML, CSS, canvas effects, scroll animations, responsive layouts, and case-study interactions do not need to be rewritten as part of the setup migration.
 
-- `index.html`: live homepage. This is the newest supplied portfolio version, originally named `index_orbital_updated.html`.
-- `assets/`: runtime assets loaded by the portfolio. Keep these paths and filenames in sync with the HTML.
-- `source-media/`: original full-resolution artwork and reference images. These are kept in GitHub but excluded from Vercel deployment because the live page already contains its optimized display imagery.
-- `tools/`: development and artwork-generation scripts. These are kept in GitHub but excluded from Vercel deployment.
-- `reference/`: previous HTML snapshots and previews, kept for reference and excluded from Vercel deployment.
-- `vercel.json`: minimal static-site configuration.
+## Requirements
+
+- Node.js 20 or newer (Node 22 recommended)
+- npm
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite, usually `http://localhost:5173`. The first `npm install` also creates `package-lock.json` for reproducible installs.
+
+Do not open `public/portfolio/index.html` directly from your file manager. Use the Vite local server so assets and the React entry point are served through HTTP.
+
+## Production build
+
+```bash
+npm run build
+npm run preview
+```
+
+Vite writes the deployable website to `dist/`. The original portfolio document and its runtime assets are copied into `dist/portfolio/` automatically.
 
 ## Deploy to Vercel
 
-1. Push the contents of this folder to the root of your GitHub repository.
-2. In Vercel, import that GitHub repository.
-3. Set **Framework Preset** to **Other**.
-4. Set **Root Directory** to the repository root.
-5. Leave **Build Command**, **Output Directory**, and **Install Command** empty. This portfolio is plain HTML, CSS, JavaScript, and static assets. It does not need a build step or `npm install`.
-6. Deploy.
+Import the GitHub repository into Vercel. The project settings should be:
 
-The live entry point is `/index.html`, which Vercel also serves at `/`.
+| Setting | Value |
+| --- | --- |
+| Framework Preset | Vite |
+| Root Directory | `./` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| Install Command | `npm install` |
 
-## Local preview
+Vercel detects the configuration from `vercel.json` as well.
 
-From this folder, run a local static server, for example:
+## Project layout
 
-```bash
-python -m http.server 8000
+```text
+jp-portfolio/
+├── public/
+│   └── portfolio/
+│       ├── index.html              # Original portfolio page, preserved
+│       └── assets/expertise/       # Runtime CSS, JS, and SVG artwork
+├── src/
+│   ├── assets/
+│   │   ├── fonts/                  # Reserved for local font files
+│   │   └── images/                 # Original image/source assets
+│   ├── components/
+│   │   └── PortfolioFrame.jsx
+│   ├── hooks/
+│   │   └── usePortfolioFrame.js
+│   ├── styles/
+│   │   └── index.css
+│   ├── App.jsx
+│   └── main.jsx
+├── archive/                        # Older versions and preview references
+├── tools/                          # Existing validation/preview scripts
+├── index.html                      # Vite entry point
+├── package.json
+├── vite.config.js
+├── eslint.config.js
+├── .gitignore
+└── vercel.json
 ```
 
-Then open `http://localhost:8000`.
+## Editing the portfolio
 
-## Important
+The outer Vite/React app is intentionally small. The portfolio's original interactive document lives at `public/portfolio/index.html`. Its existing inline animation and interaction scripts are kept intact. Runtime assets are stored beside it under `public/portfolio/assets/` so the relative asset paths continue to work.
 
-Do not move or rename the files inside `assets/expertise/` unless you also update their references in `index.html`. The creative-process animation and other interactive behavior are contained in the deployed HTML and its existing supporting assets.
+Original project images are retained under `src/assets/images/` for future editing. Older HTML snapshots and supporting preview files are in `archive/`.

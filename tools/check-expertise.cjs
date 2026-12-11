@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict'),path=require('node:path');
-const root=path.join(__dirname,'..');
+const root=path.join(__dirname,'..','public','portfolio');
 function fixture(reduced=false){
  class Element{constructor(){this.attributes={};this.children=[];this.events={};this.classList={toggle(){},contains(){return false;}};}setAttribute(k,v){this.attributes[k]=String(v);}getAttribute(k){return this.attributes[k];}append(el){this.children.push(el);}replaceChildren(...els){this.children=els;}addEventListener(k,fn){this.events[k]=fn;}querySelector(k){return this[k];}}
  const stage=new Element(),play=new Element(),count=new Element(),section=new Element();

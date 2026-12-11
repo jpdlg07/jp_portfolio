@@ -14,7 +14,7 @@ function fixture({reduced=false,mobile=false,loading=false}={}){
  const window=new Element();
  const context={document,window,matchMedia:s=>s.includes('reduce')?motion:phone,requestAnimationFrame:fn=>{frames.set(++id,fn);return id;},cancelAnimationFrame:id=>frames.delete(id),ResizeObserver:class{constructor(fn){resize=fn;}observe(){}},IntersectionObserver:class{constructor(fn){observers.push(fn);}observe(){}}};
  window.IntersectionObserver=context.IntersectionObserver;window.ResizeObserver=context.ResizeObserver;
- vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../assets/process/section.js'),'utf8'),context);
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../archive/process-reference/section.js'),'utf8'),context);
  return {map,dots,tracks,replay,document,window,motion,phone,frames,resize,visible:on=>observers[0]([{isIntersecting:on}]),step(ms=16){now+=ms;const batch=[...frames.values()];frames.clear();batch.forEach(fn=>fn(now));},advance(ms){for(let t=0;t<ms;t+=16)this.step();}};
 }
 const f=fixture();assert.equal(f.frames.size,0,'Wait for scroll entry');f.visible(true);f.advance(1800);

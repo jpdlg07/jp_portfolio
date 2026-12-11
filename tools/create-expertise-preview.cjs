@@ -1,6 +1,6 @@
 const fs=require('node:fs');
 const path=require('node:path');
-const root=path.join(__dirname,'..');
+const root=path.join(__dirname,'..','public','portfolio');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const section=html.match(/<section class="scene scene-expertise"[\s\S]*?<\/section>/)[0];
 const names=['eye','dna','globe','brain'];
